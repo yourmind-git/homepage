@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Language = "sv" | "en";
 
@@ -145,6 +145,14 @@ export default function App() {
   const [language, setLanguage] = useState<Language>("sv");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = copy[language];
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = language === "sv" ? "Yourmind — Från idé till verklig effekt" : "Yourmind — Turning Ideas Into Impact";
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", language === "sv"
+      ? "Yourmind förenar människor, teknik och global kompetens för att omvandla idéer, utmaningar och möjligheter till verklig effekt."
+      : "Yourmind connects people, technology and global capabilities to turn ideas, challenges and opportunities into real impact.");
+  }, [language]);
   const closeMenu = () => setMenuOpen(false);
   const navIds = ["approach", "capabilities", "work", "about", "contact"];
 
