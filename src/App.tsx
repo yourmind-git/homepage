@@ -157,7 +157,7 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false);
   const navIds = ["approach", "capabilities", "work", "about", "contact"];
   const serviceSlugs = ["ai-workflows", "digital-products", "data-decision-support", "venture-building", "responsible-technology", "technology-optimisation"];
-  const serviceMatch = window.location.pathname.match(/^\\/services\\/([^/]+)\\/?$/);
+  const serviceMatch = window.location.pathname.match(/^\/services\/([^/]+)\/?$/);
   if (serviceMatch) return <ServicePage slug={serviceMatch[1]} language={language} setLanguage={setLanguage} />;
 
   return (
