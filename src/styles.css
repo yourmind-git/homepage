@@ -289,3 +289,25 @@ a:hover .arrow { transform: translate(3px, -2px); }
 }
 
 .contact-placeholder { display: inline-block; margin: 0; padding: 13px 0; color: #b7cbb2; font-size: 12px; letter-spacing: .04em; }
+
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 7px 2px;
+  background: transparent;
+  color: #929b91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.language-toggle .language-active { color: #263d32; }
+.language-divider { color: #c1c8bf; }
+.language-toggle:hover { color: #63856a; }
+
+@media (max-width: 680px) {
+  .navigation .language-toggle { font-size: 13px; padding: 2px 0; }
+}
