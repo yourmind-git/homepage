@@ -104,7 +104,12 @@ export default function App(){
  useEffect(()=>{localStorage.setItem("yourmind-language",lang);document.documentElement.lang=lang;const desc=document.querySelector('meta[name="description"]');if(desc)desc.setAttribute("content",copy[lang].intro);},[lang]);
  const path=window.location.pathname.replace(/\/$/,"")||"/";
  const sm=path.match(/^\/services\/([^/]+)$/);if(sm)return <ServicePage slug={sm[1]} language={lang} setLanguage={setLang}/>;
- const pm=path.match(/^\/(?:projects|case-studies)\/([^/]+)$/);if(pm)return <><Header lang={lang} setLang={setLang}/><ProjectPage slug={pm[1]} language={lang} setLanguage={setLang}/></>;
+function SolidMatchPage({lang}:{lang:Language}){
+ const en=lang==="en";
+ return <main className="fy-subhero"><span className="fy-pill">CASE STUDY · SOLID MATCH</span><h1>Solid Match</h1><p>{en?"AI-powered matching of business needs to relevant expertise. Connecting organisations with the capabilities they need.":"AI-driven matchning av verksamhetsbehov med relevant expertis. Kopplar organisationer till den kompetens de behöver."}</p><div className="fy-case-grid"><article><h3>{en?"The challenge":"Utmaningen"}</h3><p>{en?"Help organisations identify relevant expertise from a large and changing pool of consultants and assignments.":"Hjälpa organisationer att identifiera relevant kompetens i en stor och föränderlig pool av konsulter och uppdrag."}</p></article><article><h3>{en?"The approach":"Arbetssättet"}</h3><p>{en?"A matching workflow combining structured rules, semantic representations and AI-assisted relevance assessment.":"Ett matchningsflöde som kombinerar strukturerade regler, semantiska representationer och AI-baserad relevansbedömning."}</p></article><article><h3>{en?"The outcome":"Resultatet"}</h3><p>{en?"A focused product direction for connecting business needs with relevant expertise. Performance claims and measured impact require separate validation.":"En fokuserad produktriktning för att koppla verksamhetsbehov till relevant kompetens. Påståenden om prestanda och uppmätt effekt behöver separat validering."}</p></article></div></main>;
+}
+
+ const pm=path.match(/^\/(?:projects|case-studies)\/([^/]+)$/);if(pm){if(pm[1]==="solid-match")return <><Header lang={lang} setLang={setLang}/><SolidMatchPage lang={lang}/><Footer lang={lang}/></>;return <><Header lang={lang} setLang={setLang}/><ProjectPage slug={pm[1]} language={lang} setLanguage={setLang}/></>; }
  if(path!=="/")return <><Header lang={lang} setLang={setLang}/><ContentPage path={path} lang={lang}/></>;
  return <><Header lang={lang} setLang={setLang}/><Home lang={lang}/></>;
 }
