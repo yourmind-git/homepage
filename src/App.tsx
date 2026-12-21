@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ServicePage from "./pages/ServicePage";
 
 type Language = "sv" | "en";
 
@@ -155,6 +156,9 @@ export default function App() {
   }, [language]);
   const closeMenu = () => setMenuOpen(false);
   const navIds = ["approach", "capabilities", "work", "about", "contact"];
+  const serviceSlugs = ["ai-workflows", "digital-products", "data-decision-support", "venture-building", "responsible-technology", "technology-optimisation"];
+  const serviceMatch = window.location.pathname.match(/^\\/services\\/([^/]+)\\/?$/);
+  if (serviceMatch) return <ServicePage slug={serviceMatch[1]} language={language} setLanguage={setLanguage} />;
 
   return (
     <main lang={language}>
@@ -200,7 +204,7 @@ export default function App() {
 
       <section className="capabilities section-pad" id="capabilities">
         <div className="capabilities-intro"><div className="section-kicker"><span>03</span> {t.capabilityKicker}</div><h2>{t.capabilityTitle}</h2><p>{t.capabilityIntro}</p><a className="button button-light" href="#contact">{t.explore} <Arrow diagonal /></a></div>
-        <div className="capability-list">{t.capabilities.map(([title, text], i) => <article className="capability" key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div><Arrow diagonal /></article>)}</div>
+        <div className="capability-list">{t.capabilities.map(([title, text], i) => <a className="capability capability-link" href={`/services/${serviceSlugs[i]}`} key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div><Arrow diagonal /></a>)}</div>
       </section>
 
       <section className="work section-pad" id="work">
