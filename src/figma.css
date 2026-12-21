@@ -34,3 +34,12 @@
 .fy-contact-details small{font:11px 'Poppins',sans-serif;letter-spacing:.13em;color:#dbd1d6;margin-top:8px}
 .fy-contact-details a,.fy-contact-details span{font-size:15px;color:#fff}
 @media(max-width:760px){.fy-contact-grid{padding-top:0;padding-bottom:70px;grid-template-columns:1fr}.fy-contact-booking,.fy-contact-next{padding:24px}.fy-booking-placeholder{min-height:280px}}
+
+.fy-faq-callout{margin-top:28px;padding:24px;border-radius:18px;background:var(--plum);color:#fff}
+.fy-faq-callout h3{font:600 18px 'Poppins',sans-serif;margin:0 0 10px}
+.fy-faq-callout p{font-size:14px;color:#e7dfe3}
+.fy-faq-callout .fy-button{padding:12px 16px;font-size:13px}
+.fy-faq-layout>div:nth-child(2) details{background:#fff;border:0;border-radius:12px;padding:18px 22px;margin-bottom:10px;box-shadow:0 3px 12px #00000008}
+.fy-faq-layout>div:nth-child(2) details[open]{box-shadow:0 5px 18px #0000000c}
+.fy-faq-layout>div:nth-child(2) details p{font-size:14px;margin:12px 0 0;max-width:unset}
+@media(max-width:760px){.fy-faq-layout>div:nth-child(2) details{padding:16px}}
