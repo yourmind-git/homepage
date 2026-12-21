@@ -17,3 +17,20 @@
 .fy-footer-contact strong{font:12px 'Poppins',sans-serif;letter-spacing:.12em;color:#fff}
 .fy-footer-contact a{color:#fff}
 @media(max-width:760px){.fy-contact-grid{grid-template-columns:1fr;gap:36px}.fy-contact-steps{grid-template-columns:1fr}.fy-footer-contact{grid-column:1}}
+
+.fy-contact-grid{max-width:1200px;padding-top:0;padding-bottom:110px;grid-template-columns:1.35fr .75fr;gap:32px}
+.fy-contact-booking,.fy-contact-next{background:#fff;border-radius:22px;padding:38px;box-shadow:0 10px 26px #0000000c}
+.fy-contact-booking h2,.fy-contact-next h2,.fy-contact-details h2{font:700 25px/1.2 'Poppins',sans-serif;margin:0 0 18px}
+.fy-contact-booking>p{font-size:16px;color:var(--muted);line-height:1.5}
+.fy-booking-placeholder{margin-top:26px;min-height:405px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f4f3f0;border:1px dashed #d9d6d0}
+.fy-contact-side{display:flex;flex-direction:column;gap:22px}
+.fy-contact-steps{display:flex;flex-direction:column;gap:20px;margin:22px 0 0}
+.fy-contact-steps article{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:0;background:transparent;border:0}
+.fy-contact-steps article>b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--amber);color:#141414;font:600 14px 'Poppins',sans-serif}
+.fy-contact-steps h3{font:600 16px 'Poppins',sans-serif;margin:2px 0 5px}
+.fy-contact-steps p{font-size:14px;margin:0}
+.fy-contact-details{background:var(--plum);color:#fff;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:8px}
+.fy-contact-details h2{margin-bottom:12px}
+.fy-contact-details small{font:11px 'Poppins',sans-serif;letter-spacing:.13em;color:#dbd1d6;margin-top:8px}
+.fy-contact-details a,.fy-contact-details span{font-size:15px;color:#fff}
+@media(max-width:760px){.fy-contact-grid{padding-top:0;padding-bottom:70px;grid-template-columns:1fr}.fy-contact-booking,.fy-contact-next{padding:24px}.fy-booking-placeholder{min-height:280px}}
