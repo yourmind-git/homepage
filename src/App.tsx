@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ServicePage from "./pages/ServicePage";
+import ProjectPage from "./pages/ProjectPage";
 
 type Language = "sv" | "en";
 
@@ -210,8 +211,8 @@ export default function App() {
       <section className="work section-pad" id="work">
         <div className="work-heading"><div><div className="section-kicker"><span>04</span> {t.workKicker}</div><h2>{t.workTitle}</h2></div><p>{t.workIntro}</p></div>
         <div className="work-grid">
-          <article className="work-card work-pharmacy"><div className="work-card-top"><span>{t.projectLabels[0]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[1]}</p><h3>Pharmacy<span>.</span>Garden</h3><p>{t.pharmacy}</p><a href="https://pharmacy.garden/" target="_blank" rel="noreferrer">{t.exploreProject} <Arrow diagonal /></a></div></article>
-          <article className="work-card work-eugenia"><div className="work-card-top"><span>{t.projectLabels[2]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[3]}</p><h3>Eugenia</h3><p>{t.eugenia}</p><a href="#contact">{t.discuss} <Arrow diagonal /></a></div></article>
+          <article className="work-card work-pharmacy"><div className="work-card-top"><span>{t.projectLabels[0]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[1]}</p><h3>Pharmacy<span>.</span>Garden</h3><p>{t.pharmacy}</p><a href="/projects/pharmacy-garden">{t.exploreProject} <Arrow diagonal /></a></div></article>
+          <article className="work-card work-eugenia"><div className="work-card-top"><span>{t.projectLabels[2]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[3]}</p><h3>Eugenia</h3><p>{t.eugenia}</p><a href="/projects/eugenia">{t.exploreProject} <Arrow diagonal /></a></div></article>
         </div>
         <p className="work-footnote">{t.workFoot}</p>
       </section>
