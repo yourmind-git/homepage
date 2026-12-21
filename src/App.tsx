@@ -70,7 +70,7 @@ const copy = {
 
 function Header({lang,setLang}:{lang:Language;setLang:(l:Language)=>void}){
  const t=copy[lang];
- return <header className="fy-header"><a className="fy-logo" href="/">yourmind</a><nav>{t.nav.map((n,i)=><a key={n} href={["/offers","/results","/#approach","/#about","/#faq"][i]}>{n}</a>)}<button className="fy-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button><a className="fy-button fy-button-primary" href="/contact">{t.cta}</a></nav><button className="fy-mobile-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button></header>
+ return <header className="fy-header"><a className="fy-logo" href="/">yourmind</a><nav>{t.nav.map((n,i)=><a key={n} href={["/offers","/results","/approach","/about","/faq"][i]}>{n}</a>)}<button className="fy-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button><a className="fy-button fy-button-primary" href="/contact">{t.cta}</a></nav><button className="fy-mobile-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button></header>
 }
 function Home({lang}:{lang:Language}){
  const t=copy[lang];
@@ -85,7 +85,7 @@ function Home({lang}:{lang:Language}){
  <section className="fy-cta"><img src={assets.cta} alt=""/><div><h2>{t.closing}</h2><p>{t.closingText}</p><a className="fy-button fy-button-primary" href="/contact">{t.contact}</a></div></section>
  <Footer lang={lang}/></>
 }
-function Footer({lang}:{lang:Language}){const t=copy[lang];return <footer className="fy-footer"><a className="fy-logo" href="/">yourmind</a><p>{t.footer}</p><nav><a href="/offers">{t.nav[0]}</a><a href="/results">{t.nav[1]}</a><a href="/#approach">{t.nav[2]}</a><a href="/#about">{t.nav[3]}</a><a href="/#faq">{t.nav[4]}</a><a href="/contact">{lang==="en"?"Contact":"Kontakt"}</a></nav><small>© {new Date().getFullYear()} Yourmind AB</small></footer>}
+function Footer({lang}:{lang:Language}){const t=copy[lang];return <footer className="fy-footer"><a className="fy-logo" href="/">yourmind</a><p>{t.footer}</p><nav><a href="/offers">{t.nav[0]}</a><a href="/results">{t.nav[1]}</a><a href="/approach">{t.nav[2]}</a><a href="/about">{t.nav[3]}</a><a href="/faq">{t.nav[4]}</a><a href="/contact">{lang==="en"?"Contact":"Kontakt"}</a></nav><div className="fy-footer-contact"><strong>CONTACT</strong><a href="mailto:David.n@yourmind.se">David.n@yourmind.se</a><span>Armégatan 3, 171 69 Solna</span><span>Org.nr 559590-5380</span></div><small>© {new Date().getFullYear()} Yourmind AB · In close collaboration with SolidX</small></footer>}
 function ContentPage({path,lang}:{path:string;lang:Language}){
  const t=copy[lang];
  const isEn=lang==="en";
