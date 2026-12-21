@@ -150,7 +150,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem("yourmind-language", language);
-    document.title = language === "sv" ? "Yourmind — Från idé till verklig effekt" : "Yourmind — Turning Ideas Into Impact";
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    const pageTitle = path === "/projects/eugenia"
+      ? "Eugenia — Proof of concept | Yourmind"
+      : path === "/projects/pharmacy-garden"
+        ? "Pharmacy.Garden — Project | Yourmind"
+        : path.startsWith("/services/")
+          ? (language === "sv" ? "Tjänster | Yourmind" : "Services | Yourmind")
+          : (language === "sv" ? "Yourmind — Från idé till verklig effekt" : "Yourmind — Turning Ideas Into Impact");
+    document.title = pageTitle;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", language === "sv"
       ? "Yourmind förenar människor, teknik och global kompetens för att omvandla idéer, utmaningar och möjligheter till verklig effekt."
