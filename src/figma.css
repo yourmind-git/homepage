@@ -6,3 +6,14 @@
 @media(max-width:1050px){.fy-header{padding-inline:28px}.fy-header nav{gap:15px}.fy-hero{padding-inline:32px}.fy-hero-grid{gap:30px}.fy-hero-photo{height:520px}.fy-section{padding-inline:32px}.fy-offers{padding-inline:32px}.fy-footer{padding-inline:32px}.fy-steps{grid-template-columns:repeat(3,1fr)}.fy-faq-layout{gap:40px}}
 @media(max-width:760px){.fy-header{height:76px;padding:12px 20px}.fy-header nav{gap:12px}.fy-header nav a:not(.fy-button){display:none}.fy-header nav .fy-button{padding:12px 14px;font-size:12px}.fy-lang{display:none}.fy-mobile-lang{display:block}.fy-logo{font-size:24px}.fy-hero{padding:54px 20px 60px}.fy-hero-grid{grid-template-columns:1fr}.fy-hero h1{font-size:46px}.fy-lead{font-size:18px}.fy-hero-photo{height:440px}.fy-actions{align-items:stretch}.fy-actions .fy-button{font-size:13px;padding:14px 16px}.fy-stats{grid-template-columns:1fr;padding-top:28px}.fy-stats article{padding:24px}.fy-stats strong{font-size:42px}.fy-trust>div{gap:28px;flex-wrap:wrap}.fy-trust img{max-width:95px}.fy-section,.fy-offers,.fy-services .fy-section,.fy-results{padding:70px 20px}.fy-section h2{font-size:37px}.fy-section-lead{font-size:18px}.fy-card-grid,.fy-service-grid,.fy-case-grid{grid-template-columns:1fr}.fy-service-grid img{height:220px}.fy-steps{grid-template-columns:1fr}.fy-faq-layout,.fy-about-grid{grid-template-columns:1fr;gap:32px}.fy-principles{grid-template-columns:1fr}.fy-about-grid>img{max-height:420px}.fy-cta h2{font-size:39px}.fy-footer{padding:40px 20px;grid-template-columns:1fr}.fy-footer nav{grid-column:auto;gap:14px}.fy-subhero{padding:75px 20px}.fy-subhero h1{font-size:44px}.site-footer{flex-wrap:wrap;padding:30px 20px}.service-header{padding-inline:20px}.service-hero,.service-detail,.service-outcome{padding-inline:20px}}
 @media(max-width:390px){.fy-hero h1{font-size:39px}.fy-actions{flex-direction:column}.fy-actions .fy-button{width:100%}.fy-header nav .fy-button{display:none}}
+
+.fy-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.fy-booking-placeholder{margin-top:28px;padding:32px;border:1px dashed #a9a49b;border-radius:18px;background:#fff;min-height:220px}
+.fy-booking-placeholder strong{font:600 18px 'Poppins',sans-serif}
+.fy-booking-placeholder p{color:var(--muted);line-height:1.5}
+.fy-contact-steps{grid-template-columns:1fr;gap:12px;margin:24px 0 38px}
+.fy-contact-steps article{padding:18px 22px}
+.fy-footer-contact{display:flex;flex-direction:column;gap:9px;align-items:flex-start;color:#dbd1d6;font-size:14px}
+.fy-footer-contact strong{font:12px 'Poppins',sans-serif;letter-spacing:.12em;color:#fff}
+.fy-footer-contact a{color:#fff}
+@media(max-width:760px){.fy-contact-grid{grid-template-columns:1fr;gap:36px}.fy-contact-steps{grid-template-columns:1fr}.fy-footer-contact{grid-column:1}}
