@@ -184,7 +184,7 @@ export default function App() {
         </div>
         <div className="contact-bottom">
           <span>YOURMIND AB · SWEDEN</span>
-          <a href="mailto:hello@yourmind.se">hello@yourmind.se</a>
+          <span>Sweden</span>
         </div>
       </section>
 
