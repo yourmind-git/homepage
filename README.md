@@ -4,7 +4,7 @@ A maintainable React + TypeScript website built with Vite.
 
 ## Development workflow
 
-- `main` is the protected production-ready line of work.
+- `main` is reserved for production-ready work. Branch protection has not yet been configured.
 - `development` is used for implementation and review.
 - Production deployment to Simply.com happens only after testing and David's explicit approval.
 - The existing live website and its files must remain untouched until an approved deployment.
