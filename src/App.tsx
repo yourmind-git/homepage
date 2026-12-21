@@ -88,7 +88,6 @@ function Home({lang}:{lang:Language}){
 function Footer({lang}:{lang:Language}){const t=copy[lang];return <footer className="fy-footer"><a className="fy-logo" href="/">yourmind</a><p>{t.footer}</p><nav><a href="/offers">{t.nav[0]}</a><a href="/results">{t.nav[1]}</a><a href="/approach">{t.nav[2]}</a><a href="/about">{t.nav[3]}</a><a href="/faq">{t.nav[4]}</a><a href="/contact">{lang==="en"?"Contact":"Kontakt"}</a></nav><div className="fy-footer-contact"><strong>CONTACT</strong><a href="mailto:David.n@yourmind.se">David.n@yourmind.se</a><span>Armégatan 3, 171 69 Solna</span><span>Org.nr 559590-5380</span></div><small>© {new Date().getFullYear()} Yourmind AB · In close collaboration with SolidX</small></footer>}
 function ContentPage({path,lang}:{path:string;lang:Language}){
  const t=copy[lang];
- const isEn=lang==="en";
  const title=path==="/offers"?"AI services that start small and deliver fast.":path==="/results"?t.workTitle:path==="/contact"?"Let’s talk about your first AI project.":path==="/faq"?"Frequently asked questions.":path==="/about"?"A focused team with a broad network.":"A clear path from idea to impact.";
  const intro=path==="/offers"?"Begin with a fixed-price starter offer, then scale what works. Every engagement is scoped up front and ends with a clear decision.":path==="/results"?t.workIntro:path==="/contact"?"Book a 30-minute call at a time that suits you, or send us an email. We’ll help you find the right place to start.":path==="/faq"?"Clear answers about our services, pricing and how we work together.":path==="/about"?"Yourmind is an innovation partner based in Solna. We help companies put AI to work, test new products and enter new markets, one proven step at a time.":"We reduce the risk of innovation by working in small, funded stages. You see real results before you commit to the next step.";
  return <><section className="fy-subhero"><span className="fy-pill">{path.replace("/","").replace("-"," ").toUpperCase()}</span><h1>{title}</h1><p>{intro}</p>{path==="/contact"?<a className="fy-button fy-button-primary" href="mailto:David.n@yourmind.se">Email David</a>:null}</section>
@@ -101,7 +100,6 @@ function ContentPage({path,lang}:{path:string;lang:Language}){
  :<section className="fy-section"><h2>{t.approachTitle}</h2></section>}
  <Footer lang={lang}/></>;
 }
-function HomeSections({path,lang}:{path:string;lang:Language}){return <ContentPage path={path} lang={lang}/>;}
 export default function App(){
  const [lang,setLang]=useState<Language>(()=>localStorage.getItem("yourmind-language")==="sv"?"sv":"en");
  useEffect(()=>{localStorage.setItem("yourmind-language",lang);document.documentElement.lang=lang;const desc=document.querySelector('meta[name="description"]');if(desc)desc.setAttribute("content",copy[lang].intro);},[lang]);
