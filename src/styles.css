@@ -311,3 +311,32 @@ a:hover .arrow { transform: translate(3px, -2px); }
 @media (max-width: 680px) {
   .navigation .language-toggle { font-size: 13px; padding: 2px 0; }
 }
+
+
+/* Service detail pages */
+.capability-link { color: inherit; text-decoration: none; }
+.capability-link:hover h3 { color: #b6c9ae; }
+.capability-link:hover > .arrow { transform: translate(3px, -3px); }
+.capability-link > .arrow { transition: transform .2s ease; }
+.service-page { min-height: 100vh; background: var(--paper); color: var(--ink); }
+.service-header { height: 86px; padding: 0 clamp(24px, 6.5vw, 100px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.service-header nav { display: flex; align-items: center; gap: 30px; font-size: 11px; }
+.service-hero { min-height: 520px; background: #e9eee6; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.service-hero h1 { max-width: 900px; margin: 25px 0; font-family: "Manrope", sans-serif; font-size: clamp(54px, 8vw, 104px); line-height: 1.02; letter-spacing: -.07em; font-weight: 500; }
+.service-intro { max-width: 700px; margin: 0 0 30px; color: #68746a; font-size: clamp(16px, 2vw, 20px); line-height: 1.8; }
+.service-detail { display: grid; grid-template-columns: .85fr 1.15fr; gap: 12%; }
+.service-detail h2, .service-outcome h2 { margin: 35px 0 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 5vw, 62px); line-height: 1.1; letter-spacing: -.06em; font-weight: 500; }
+.service-detail > div:last-child > p { margin: 0; max-width: 650px; color: #68746a; font-size: 15px; line-height: 1.9; }
+.service-detail h3 { margin: 42px 0 18px; font-family: "Manrope", sans-serif; font-size: 18px; font-weight: 600; }
+.service-detail ul { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.service-detail li { padding: 17px 0 17px 25px; border-bottom: 1px solid var(--line); color: #59645b; font-size: 13px; line-height: 1.7; position: relative; }
+.service-detail li::before { content: "↗"; position: absolute; left: 0; color: #789477; }
+.service-outcome { background: #dce7d8; }
+.service-outcome h2 { max-width: 850px; margin-bottom: 35px; }
+@media (max-width: 680px) {
+  .service-header { height: 70px; padding: 0 22px; }
+  .service-header nav { gap: 14px; font-size: 10px; }
+  .service-hero { min-height: 470px; }
+  .service-detail { grid-template-columns: 1fr; gap: 30px; }
+  .service-detail h2 { margin-top: 25px; }
+}
