@@ -144,11 +144,12 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>("sv");
+  const [language, setLanguage] = useState<Language>(() => window.localStorage.getItem("yourmind-language") === "en" ? "en" : "sv");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = copy[language];
   useEffect(() => {
     document.documentElement.lang = language;
+    window.localStorage.setItem("yourmind-language", language);
     document.title = language === "sv" ? "Yourmind — Från idé till verklig effekt" : "Yourmind — Turning Ideas Into Impact";
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", language === "sv"
@@ -165,6 +166,7 @@ export default function App() {
 
   return (
     <main lang={language}>
+      <a className="skip-link" href="#hero-title">{language === "sv" ? "Hoppa till innehållet" : "Skip to content"}</a>
       <header className="site-header">
         <a className="brand" href="#top" aria-label={t.ariaHome} onClick={closeMenu}>yourmind<span className="brand-dot">.</span></a>
         <button className="menu-toggle" aria-label={t.ariaMenu} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
@@ -180,7 +182,7 @@ export default function App() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> {t.eyebrow}</p>
-          <h1>What's in<br />Yourmind<span className="hero-question">?</span></h1>
+          <h1 id="hero-title" tabIndex={-1}>What's in<br />Yourmind<span className="hero-question">?</span></h1>
           <p className="hero-statement">{t.heroLead}</p>
           <p className="hero-description">{t.heroText}</p>
           <div className="hero-actions"><a className="button button-dark" href="#contact">{t.start} <Arrow diagonal /></a><a className="text-link" href="#approach">{t.discover} <Arrow /></a></div>
