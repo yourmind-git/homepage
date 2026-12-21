@@ -1,246 +1,110 @@
 import { useEffect, useState } from "react";
 import ServicePage from "./pages/ServicePage";
 import ProjectPage from "./pages/ProjectPage";
+import "./figma.css";
 
-type Language = "sv" | "en";
-
-const copy = {
-  sv: {
-    nav: ["Vårt arbetssätt", "Vad vi gör", "Utvalda projekt", "Om oss", "Låt oss prata"],
-    eyebrow: "Oberoende perspektiv. Gemensam förmåga.",
-    heroLead: <>Från idé<br /><em>till verklig effekt.</em></>,
-    heroText: "Vi förenar människor, teknik och global kompetens för att ta meningsfulla idéer vidare – från första tanke till verklig förändring.",
-    start: "Inled ett samtal", discover: "Upptäck vårt arbetssätt",
-    curiosity: "Nyfikenhet är början.", progress: "Människan i centrum. Utveckling i fokus.",
-    reason: "Därför finns vi",
-    manifesto: <>Bra idéer finns överallt.<br /><span>Att förverkliga dem</span> kräver rätt samarbeten.</>,
-    manifesto1: "Yourmind finns för att omvandla idéer, utmaningar och möjligheter till verklig effekt. Vi samlar människorna, kunskapen och tekniken som behövs för att skapa framsteg.",
-    manifesto2: "Meningsfull förändring kommer sällan från en enda disciplin, ett enda perspektiv eller en enskild teknik. Den uppstår när rätt kompetenser möter rätt utmaning.",
-    how: "Så gör vi idéer möjliga",
-    values: [
-      ["01 / Människan först", "Tekniken ska stärka människor – inte tvärtom."],
-      ["02 / Öppenhet som grund", "De bästa lösningarna finns ibland utanför de vanliga ramarna."],
-      ["03 / Framsteg framför löften", "Gör det konkret. Lär av verkligheten. Bygg det som gör skillnad."]
-    ],
-    approachKicker: "Från möjlighet till framsteg",
-    approachTitle: <>En tydlig riktning.<br /><em>Utrymme att utforska.</em></>,
-    approachText: "Varje utmaning är unik. Vårt arbetssätt skapar riktning utan att pressa in varje idé i samma mall.",
-    steps: [
-      ["Förstå", "Lär känna utmaningen, människorna och det resultat som verkligen spelar roll."],
-      ["Koppla samman", "Samla rätt kompetens, perspektiv och teknik."],
-      ["Bygga", "Gör möjligheten konkret – som en prototyp, pilot eller produkt."],
-      ["Validera", "Testa i verkligheten, lär snabbt och mät vad som förändras."],
-      ["Skala", "Utveckla det som fungerar och skapa förutsättningar för långsiktig effekt."]
-    ],
-    capabilityKicker: "Det vi förenar",
-    capabilityTitle: <>Mänsklig insikt.<br /><em>Användbar teknik.</em><br />Verklig utveckling.</>,
-    capabilityIntro: "Vi arbetar i skärningspunkten mellan strategi, genomförande och teknik – och samlar den kompetens som utmaningen faktiskt kräver.",
-    explore: "Utforska en utmaning med oss",
-    capabilities: [
-      ["AI och smarta arbetsflöden", "Praktiska AI-lösningar som minskar friktion, gör kunskap tillgänglig och ger människor mer utrymme för meningsfullt arbete."],
-      ["Digitala produkter och MVP:er", "Från första idé till fungerande produkt. Fokuserade sprintar, prototyper och piloter som hjälper oss att lära tidigt."],
-      ["Data och beslutsstöd", "Gör information användbar med sammankopplade data, tydliga dashboards och bättre beslutsunderlag."],
-      ["Innovation och venture building", "Utforska möjligheter, forma affärsmodeller och samla rätt människor kring idéer värda att förverkliga."],
-      ["Ansvarsfull teknik", "Bygg med tillit i fokus – från AI-styrning och riskmedvetenhet till säkerhetsmedvetna arbetssätt."],
-      ["Teknikoptimering", "Förstå er teknikmiljö, minska onödig komplexitet och få större värde av det ni redan har."]
-    ],
-    workKicker: "Utvalda projekt och initiativ",
-    workTitle: <>Idéer i <em>rörelse.</em></>,
-    workIntro: "Vi samarbetar med grundare, organisationer och förändringsskapare för att utforska möjligheter och skapa konkreta resultat.",
-    projectLabels: ["01 / Digital utveckling", "Hälsa · Handel · Kundupplevelse", "02 / Ventureutforskning", "Idéer · Samarbete · Utveckling"],
-    pharmacy: "Vi förenar vetenskap och tradition genom ett kundnära digitalt varumärke inom hälsa och välmående.",
-    eugenia: "Ett initiativ i Yourminds ekosystem – med fokus på hur rätt samarbeten kan föra en idé vidare till nästa steg.",
-    exploreProject: "Utforska projektet", discuss: "Prata om samarbete",
-    workFoot: "Ett urval ur ett växande ekosystem av idéer, samarbeten och initiativ.",
-    differenceKicker: "En partner på ett annat sätt",
-    differenceTitle: <>Inte ännu ett lager.<br /><em>En väg framåt.</em></>,
-    differenceLead: "Vi förenar fokus från ett erfaret team med räckvidden i ett större nätverk – utan att göra processen tyngre än nödvändigt.",
-    differences: [
-      ["Seniorledd leverans.", "Erfarna projektledare håller fokus på utmaningen och resultatet."],
-      ["Team efter behov.", "Vi samlar kvalitetssäkrad kompetens utifrån uppdraget, inte en fast leveransmodell."],
-      ["Gemensamt engagemang.", "När det passar kan vi medinvestera i en pilot och bygga vidare på konkreta resultat."],
-      ["Inga onödiga inlåsningar.", "Tydliga mål, transparent samarbete och resultat framför debiterade timmar."]
-    ],
-    contactKicker: "Nästa steg börjar här",
-    contactEyebrow: "Har ni en utmaning, en idé eller en möjlighet?",
-    contactTitle: <>Låt oss skapa<br /><em>något som gör skillnad.</em></>,
-    contactText: "Berätta vad ni arbetar med. Vi hjälper er att hitta nästa steg – och människorna som kan göra det möjligt.",
-    contactNote: "Kontaktuppgifter bekräftas före lansering.",
-    footerLine: "Från idé till verklig effekt.", back: "Till toppen ↑",
-    artPeople: "Människor", artTech: "Teknik", artPossibility: "Möjligheter", artIdeas: "idéer", artInto: "till", artImpact: "effekt",
-    ariaHome: "Yourmind startsida", ariaMenu: "Öppna eller stäng menyn", ariaIllustration: "Abstrakt illustration av sammanlänkade idéer och möjligheter",
-    langLabel: "Språk", langName: "Svenska"
-  },
-  en: {
-    nav: ["Our approach", "What we do", "Selected work", "About", "Let's talk"],
-    eyebrow: "Independent thinking. Collective capability.",
-    heroLead: <>Turning ideas<br /><em>into impact.</em></>,
-    heroText: "We connect people, technology and global capabilities to move meaningful ideas forward — from first thought to real-world change.",
-    start: "Start a conversation", discover: "Discover our approach",
-    curiosity: "Curiosity is where it begins.", progress: "Built around people. Made for progress.",
-    reason: "The reason we exist",
-    manifesto: <>Good ideas are everywhere.<br /><span>Making them happen</span> takes the right connections.</>,
-    manifesto1: "Yourmind exists to turn ideas, challenges and opportunities into real impact. We bring together the people, knowledge and technology needed to make progress possible.",
-    manifesto2: "Meaningful change rarely comes from one discipline, one perspective or one piece of technology. It happens when the right capabilities meet the right challenge.",
-    how: "How we make it happen",
-    values: [
-      ["01 / People first", "Technology should serve people, not the other way around."],
-      ["02 / Open by design", "The best answer may come from beyond the usual boundaries."],
-      ["03 / Progress over promises", "Make it tangible. Learn from reality. Build what matters."]
-    ],
-    approachKicker: "From possibility to progress",
-    approachTitle: <>A clear path.<br /><em>Room to explore.</em></>,
-    approachText: "Every challenge is different. Our way of working gives direction without forcing every idea into the same box.",
-    steps: [
-      ["Understand", "Get close to the challenge, the people involved and the outcome that matters."],
-      ["Connect", "Bring together the right expertise, perspectives and technology."],
-      ["Build", "Turn the opportunity into something tangible — a prototype, pilot or product."],
-      ["Validate", "Test in the real world, learn quickly and measure what changes."],
-      ["Scale", "Build on what works and create the conditions for lasting impact."]
-    ],
-    capabilityKicker: "What we bring together",
-    capabilityTitle: <>Human insight.<br /><em>Useful technology.</em><br />Real progress.</>,
-    capabilityIntro: "We work across strategy, delivery and technology — bringing in the capabilities a challenge actually needs.",
-    explore: "Explore a challenge with us",
-    capabilities: [
-      ["AI & intelligent workflows", "Practical AI solutions that reduce friction, make knowledge accessible and give people more room to do meaningful work."],
-      ["Digital products & MVPs", "From a first concept to a working product. Focused sprints, prototypes and pilots designed to learn early."],
-      ["Data & decision support", "Make information useful through connected data, clear dashboards and better decision foundations."],
-      ["Innovation & venture building", "Explore opportunities, shape business models and bring the right people around ideas worth pursuing."],
-      ["Responsible technology", "Build with trust in mind — from AI governance and risk awareness to security-conscious ways of working."],
-      ["Technology optimisation", "Understand your technology landscape, reduce unnecessary complexity and get more value from what you already use."]
-    ],
-    workKicker: "Selected work & ventures",
-    workTitle: <>Ideas in <em>motion.</em></>,
-    workIntro: "We collaborate with founders, organisations and changemakers to explore opportunities and create practical outcomes.",
-    projectLabels: ["01 / Digital growth", "Health · Commerce · Customer experience", "02 / Venture exploration", "Ideas · Collaboration · Development"],
-    pharmacy: "Bringing science and tradition together through a customer-focused digital health and wellbeing brand.",
-    eugenia: "An initiative in the Yourmind ecosystem — exploring how the right connections can move an idea towards its next chapter.",
-    exploreProject: "Explore project", discuss: "Discuss collaboration",
-    workFoot: "A selection from an evolving ecosystem of ideas, collaborations and initiatives.",
-    differenceKicker: "A different kind of partner",
-    differenceTitle: <>Not another layer.<br /><em>A way forward.</em></>,
-    differenceLead: "We bring the focus of a senior team and the reach of a wider network — without making the process heavier than it needs to be.",
-    differences: [
-      ["Senior-led.", "Experienced project leadership stays close to the challenge and the outcome."],
-      ["Right-sized teams.", "We bring in vetted expertise around the work, not a fixed delivery structure."],
-      ["Shared commitment.", "Where it makes sense, we can co-invest in a pilot and build towards evidence."],
-      ["No unnecessary lock-in.", "Clear goals, transparent collaboration and outcomes over hours."]
-    ],
-    contactKicker: "The next step starts here",
-    contactEyebrow: "Have a challenge, an idea or an opportunity?",
-    contactTitle: <>Let's make<br /><em>something matter.</em></>,
-    contactText: "Tell us what you're working on. We'll help you find the right next step — and the people who can make it happen.",
-    contactNote: "Contact details will be confirmed before launch.",
-    footerLine: "Turning ideas into impact.", back: "Back to top ↑",
-    artPeople: "People", artTech: "Technology", artPossibility: "Possibility", artIdeas: "ideas", artInto: "into", artImpact: "impact",
-    ariaHome: "Yourmind home", ariaMenu: "Toggle navigation", ariaIllustration: "Abstract illustration representing connected ideas and possibilities",
-    langLabel: "Language", langName: "English"
-  }
+type Language = "en" | "sv";
+const A = "https://www.figma.com/api/mcp/asset/abf40921-c010-4576-8733-d20f8bba7663";
+const assets = {
+  hero: A + "/2abb3b40f3153295.png",
+  photo1: A + "/6b4de0cfcbfba077.png",
+  photo2: A + "/49eb40c4dc8da7f7.png",
+  photo3: A + "/8178b4c863e4c55a.png",
+  david: A + "/5ec01e8b4593d0f6.png",
+  cta: A + "/e787a515ef33846f.png",
+  lattice: A + "/58a008f5cfa8025d.svg",
+  wallenstam: A + "/3e67f35a50111282.svg",
+  solidx: A + "/38c84686551d551e.svg",
+  pharmacy: A + "/caed186f77e3162f.svg"
 };
+const copy = {
+ en: {
+  nav:["Offers","Results","Our approach","About","FAQ"], cta:"Book a 30-min call",
+  pill:"AI implementation partner · Sweden", hero:"Practical AI That Pays Off in Weeks",
+  intro:"Yourmind designs and delivers AI assistants and automations that remove manual work from your operations. Fixed scope, fixed price and measurable results within weeks.",
+  secondary:"Explore starter offers", quote:"Swedish business understanding, global capability.", quoteBy:"YOURMIND × SOLIDX VENTURE STUDIO",
+  proof:[["61%","faster consultant matching than manual processes","Solid Match · Solidx AB"],["3 weeks","from concept to a working AI platform","Eugenia · Wallenstam"],["5 weeks","from kick-off to a market decision","Pharmacy.Garden"]],
+  trusted:"TRUSTED BY TEAMS AT", starter:"Starter offers", startTitle:"Start small. See value fast.",
+  startText:"Choose one time-consuming process. We apply AI to it using the systems you already have, and deliver a working solution at a fixed scope and price.",
+  quick:[
+   ["AI ASSISTANT","Your expertise, on demand","An AI assistant built on your documents and know-how. It answers clients and colleagues the way your most experienced expert would.","A working assistant with integrated chat, a project dashboard and role-based access.","From 3 weeks","AI support for property owners (in progress)"],
+   ["DOCUMENT AUTOMATION","Automated paperwork","AI reads invoices, contracts and forms, extracts the key data and routes it to the right system.","A working workflow on your own documents, with the time saved measured each month.","From 2 weeks","Invoice automation (in progress)"],
+   ["AI QUICK SCAN","Your best AI opportunity","A focused workshop and short report. We map your most time-consuming tasks and identify where AI will add value first.","Three prioritised opportunities, estimated time savings for each and a fixed quote for the first build.","1 week","Fixed price [confirm with David]"]
+  ],
+  services:"Services", servicesTitle:"Ready to scale?", servicesIntro:"Practical support to move from opportunity to implementation.",
+  serviceCards:[["AI pilots","Test a focused use case, validate the value and build a working solution."],["Website growth","Build a stronger digital presence that supports your business goals."],["Market tests","Explore a market, test assumptions and make a confident next decision."]],
+  work:"Results", workTitle:"Work that moves business forward.", workIntro:"Explore how we connect business understanding, technology and delivery to create practical outcomes.",
+  cases:[["Solid Match","AI-powered matching of business needs to relevant expertise. Connecting organisations with the capabilities they need.","61% faster consultant matching"],["Eugenia","An intelligence layer that helps property teams turn existing information into clearer maintenance priorities and decisions.","Property intelligence"],["Pharmacy.Garden","A digital market-entry initiative connecting botanical tradition, customer experience and local commerce.","Market validation"]],
+  approach:"Our approach", approachTitle:"From first question to lasting value.", steps:[["Understand","We learn about your business, challenge and desired outcome."],["Connect","We bring together the right people, expertise and technology."],["Build","We turn the opportunity into a working solution."],["Validate","We test in real conditions and learn from evidence."],["Grow","We improve what works and build towards lasting impact."]],
+  faq:"Frequently asked questions", faqs:[["How quickly can we get started?","Most focused starter offers can begin within a short planning period. The delivery timeline depends on scope and access to the required information."],["Do we need to replace our existing systems?","No. We aim to work with the systems and workflows you already use."],["How do you price projects?","We define scope and deliverables up front. Starter offers are designed around a clear scope and price."],["Who will work with us?","A senior project lead stays accountable and brings in vetted specialists when needed."],["Can you work with our internal team?","Yes. We work alongside your people and transfer knowledge as we go."],["Do you only work with AI?","No. We start with the business need and use the most appropriate technology."],["Can we start with a small pilot?","Yes. A focused pilot is often the best way to validate an opportunity."],["Where are you based?","Yourmind is based in Sweden and works with a wider network of global capabilities."]],
+  about:"About", aboutTitle:"A focused team with a broad network.", aboutText:"Yourmind brings Swedish business understanding together with a global network of specialists. One accountable partner, a team shaped around your needs and a practical focus on outcomes.",
+  principles:[["One accountable partner","A senior project lead stays close from first conversation to delivery."],["Start small. Prove value.","We make opportunities tangible before scaling what works."],["Global reach","We connect the right expertise across borders and disciplines."]],
+  closing:"Let's Find Your First AI Win", closingText:"Choose one process. Find the opportunity. Build something that makes a difference.", contact:"Book a 30-min call",
+  footer:"Practical AI. Real business value.", links:["Offers","Results","Our approach","About","FAQ","Contact"]
+ },
+ sv: {
+  nav:["Erbjudanden","Resultat","Vårt arbetssätt","Om oss","FAQ"], cta:"Boka ett 30-minuterssamtal",
+  pill:"Partner för AI-implementering · Sverige", hero:"Praktisk AI som skapar värde på några veckor",
+  intro:"Yourmind utformar och levererar AI-assistenter och automatiseringar som minskar manuellt arbete i verksamheten. Tydlig omfattning, fast pris och mätbara resultat inom några veckor.",
+  secondary:"Utforska våra starternbjudanden", quote:"Svensk affärsförståelse, global kapacitet.", quoteBy:"YOURMIND × SOLIDX VENTURE STUDIO",
+  proof:[["61 %","snabbare konsultmatchning än manuella processer","Solid Match · Solidx AB"],["3 veckor","från koncept till fungerande AI-plattform","Eugenia · Wallenstam"],["5 veckor","från uppstart till marknadsbeslut","Pharmacy.Garden"]],
+  trusted:"BETRODDA AV TEAM HOS", starter:"Starternbjudanden", startTitle:"Börja smått. Se värdet snabbt.",
+  startText:"Välj en tidskrävande process. Vi tillämpar AI med hjälp av de system ni redan har och levererar en fungerande lösning med tydlig omfattning och fast pris.",
+  quick:[
+   ["AI-ASSISTENT","Er expertis, alltid tillgänglig","En AI-assistent som bygger på era dokument och er kunskap. Den svarar kunder och kollegor på samma sätt som er mest erfarna expert skulle göra.","En fungerande assistent med integrerad chatt, projektöversikt och rollbaserad åtkomst.","Från 3 veckor","AI-stöd för fastighetsägare (pågående)"],
+   ["DOKUMENTAUTOMATISERING","Automatiserad dokumenthantering","AI läser fakturor, avtal och formulär, extraherar viktiga uppgifter och skickar dem vidare till rätt system.","Ett fungerande arbetsflöde för era egna dokument, där tidsbesparingen mäts varje månad.","Från 2 veckor","Automatisering av fakturor (pågående)"],
+   ["AI QUICK SCAN","Er bästa AI-möjlighet","En fokuserad workshop och en kort rapport. Vi kartlägger era mest tidskrävande uppgifter och identifierar var AI skapar värde först.","Tre prioriterade möjligheter, uppskattad tidsbesparing för varje och en fast offert för den första lösningen.","1 vecka","Fast pris [bekräftas med David]"]
+  ],
+  services:"Tjänster", servicesTitle:"Redo att växa?", servicesIntro:"Praktiskt stöd för att gå från möjlighet till genomförande.",
+  serviceCards:[["AI-piloter","Testa ett avgränsat användningsfall, validera värdet och bygg en fungerande lösning."],["Webbplatstillväxt","Bygg en starkare digital närvaro som stödjer verksamhetens mål."],["Marknadstester","Utforska en marknad, testa antaganden och fatta nästa beslut med större trygghet."]],
+  work:"Resultat", workTitle:"Arbete som för verksamheten framåt.", workIntro:"Se hur vi förenar affärsförståelse, teknik och genomförande för att skapa konkreta resultat.",
+  cases:[["Solid Match","AI-driven matchning av verksamhetsbehov med relevant expertis. Kopplar organisationer till den kompetens de behöver.","61 % snabbare konsultmatchning"],["Eugenia","Ett intelligenslager som hjälper fastighetsteam att omvandla befintlig information till tydligare underhållsprioriteringar och beslut.","Fastighetsintelligens"],["Pharmacy.Garden","Ett digitalt marknadsinträdesinitiativ som förenar botanisk tradition, kundupplevelse och lokal handel.","Marknadsvalidering"]],
+  approach:"Vårt arbetssätt", approachTitle:"Från första fråga till långsiktigt värde.", steps:[["Förstå","Vi lär känna verksamheten, utmaningen och det önskade resultatet."],["Koppla samman","Vi samlar rätt människor, kompetens och teknik."],["Bygga","Vi omvandlar möjligheten till en fungerande lösning."],["Validera","Vi testar i verkliga förhållanden och lär av resultaten."],["Utveckla","Vi förbättrar det som fungerar och bygger för långsiktig effekt."]],
+  faq:"Vanliga frågor", faqs:[["Hur snabbt kan vi komma igång?","De flesta avgränsade starternbjudanden kan starta efter en kort planeringsperiod. Tidsplanen beror på omfattning och tillgång till relevant information."],["Behöver vi byta ut våra befintliga system?","Nej. Vi strävar efter att arbeta med de system och arbetsflöden ni redan använder."],["Hur prissätter ni projekt?","Vi definierar omfattning och leveranser i förväg. Våra starternbjudanden bygger på tydlig omfattning och pris."],["Vilka kommer att arbeta med oss?","En senior projektledare har helhetsansvar och tar in kvalitetssäkrade specialister vid behov."],["Kan ni arbeta tillsammans med vårt team?","Ja. Vi arbetar tillsammans med era medarbetare och delar kunskap längs vägen."],["Arbetar ni enbart med AI?","Nej. Vi börjar med verksamhetens behov och använder den teknik som passar bäst."],["Kan vi börja med en mindre pilot?","Ja. En avgränsad pilot är ofta det bästa sättet att validera en möjlighet."],["Var finns ni?","Yourmind finns i Sverige och arbetar med ett bredare nätverk av global kompetens."]],
+  about:"Om oss", aboutTitle:"Ett fokuserat team med ett brett nätverk.", aboutText:"Yourmind förenar svensk affärsförståelse med ett globalt nätverk av specialister. En ansvarig partner, ett team format efter era behov och ett praktiskt fokus på resultat.",
+  principles:[["En ansvarig partner","En senior projektledare följer arbetet från första samtal till leverans."],["Börja smått. Bevisa värdet.","Vi gör möjligheter konkreta innan vi skalar det som fungerar."],["Global räckvidd","Vi kopplar samman rätt kompetens över gränser och discipliner."]],
+  closing:"Låt oss hitta er första AI-möjlighet", closingText:"Välj en process. Hitta möjligheten. Bygg något som gör skillnad.", contact:"Boka ett 30-minuterssamtal",
+  footer:"Praktisk AI. Verkligt affärsvärde.", links:["Erbjudanden","Resultat","Vårt arbetssätt","Om oss","FAQ","Kontakt"]
+ }
+} as const;
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
+function Header({lang,setLang}:{lang:Language;setLang:(l:Language)=>void}){
+ const t=copy[lang];
+ return <header className="fy-header"><a className="fy-logo" href="/">yourmind</a><nav>{t.nav.map((n,i)=><a key={n} href={["/offers","/results","/#approach","/#about","/#faq"][i]}>{n}</a>)}<button className="fy-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button><a className="fy-button fy-button-primary" href="/contact">{t.cta}</a></nav><button className="fy-mobile-lang" onClick={()=>setLang(lang==="en"?"sv":"en")}>{lang==="en"?"SV":"EN"}</button></header>
 }
-
-export default function App() {
-  const [language, setLanguage] = useState<Language>(() => window.localStorage.getItem("yourmind-language") === "en" ? "en" : "sv");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const t = copy[language];
-  useEffect(() => {
-    document.documentElement.lang = language;
-    window.localStorage.setItem("yourmind-language", language);
-    const path = window.location.pathname.replace(/\/$/, "") || "/";
-    const pageTitle = path === "/projects/eugenia"
-      ? "Eugenia — Proof of concept | Yourmind"
-      : path === "/projects/pharmacy-garden"
-        ? "Pharmacy.Garden — Project | Yourmind"
-        : path.startsWith("/services/")
-          ? (language === "sv" ? "Tjänster | Yourmind" : "Services | Yourmind")
-          : (language === "sv" ? "Yourmind — Från idé till verklig effekt" : "Yourmind — Turning Ideas Into Impact");
-    document.title = pageTitle;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute("content", language === "sv"
-      ? "Yourmind förenar människor, teknik och global kompetens för att omvandla idéer, utmaningar och möjligheter till verklig effekt."
-      : "Yourmind connects people, technology and global capabilities to turn ideas, challenges and opportunities into real impact.");
-  }, [language]);
-  const closeMenu = () => setMenuOpen(false);
-  const navIds = ["approach", "capabilities", "work", "about", "contact"];
-  const serviceSlugs = ["ai-workflows", "digital-products", "data-decision-support", "venture-building", "responsible-technology", "technology-optimisation"];
-  const serviceMatch = window.location.pathname.match(/^\/services\/([^/]+)\/?$/);
-  if (serviceMatch) return <ServicePage slug={serviceMatch[1]} language={language} setLanguage={setLanguage} />;
-  const projectMatch = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
-  if (projectMatch) return <ProjectPage slug={projectMatch[1]} language={language} setLanguage={setLanguage} />;
-
-  return (
-    <main lang={language}>
-      <a className="skip-link" href="#hero-title">{language === "sv" ? "Hoppa till innehållet" : "Skip to content"}</a>
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label={t.ariaHome} onClick={closeMenu}>yourmind<span className="brand-dot">.</span></a>
-        <button className="menu-toggle" aria-label={t.ariaMenu} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
-        <nav className={menuOpen ? "navigation navigation-open" : "navigation"} aria-label={language === "sv" ? "Huvudmeny" : "Main navigation"}>
-          {t.nav.map((item, i) => <a key={navIds[i]} href={`#${navIds[i]}`} onClick={closeMenu}>{item}</a>)}
-          <button className="language-toggle" onClick={() => { setLanguage(language === "sv" ? "en" : "sv"); closeMenu(); }} aria-label={`${t.langLabel}: ${language === "sv" ? "English" : "Svenska"}`}>
-            <span className={language === "sv" ? "language-active" : ""}>SV</span><span className="language-divider">/</span><span className={language === "en" ? "language-active" : ""}>EN</span>
-          </button>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>{t.nav[4]} <Arrow diagonal /></a>
-        </nav>
-      </header>
-
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> {t.eyebrow}</p>
-          <h1 id="hero-title" tabIndex={-1}>What's in<br />Yourmind<span className="hero-question">?</span></h1>
-          <p className="hero-statement">{t.heroLead}</p>
-          <p className="hero-description">{t.heroText}</p>
-          <div className="hero-actions"><a className="button button-dark" href="#contact">{t.start} <Arrow diagonal /></a><a className="text-link" href="#approach">{t.discover} <Arrow /></a></div>
-        </div>
-        <div className="hero-art" role="img" aria-label={t.ariaIllustration}>
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-orbit orbit-three" />
-          <div className="art-core"><span>{t.artIdeas}</span><i>{t.artInto}</i><strong>{t.artImpact}</strong></div>
-          <span className="art-node node-one">{t.artPeople}</span><span className="art-node node-two">{t.artTech}</span><span className="art-node node-three">{t.artPossibility}</span>
-          <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">+</span>
-        </div>
-        <div className="hero-bottom"><span>{t.curiosity}</span><a href="#approach" aria-label={t.discover}>↓</a><span>{t.progress}</span></div>
-      </section>
-
-      <section className="manifesto section-pad" id="about">
-        <div className="section-kicker"><span>01</span> {t.reason}</div>
-        <div className="manifesto-content"><h2>{t.manifesto}</h2><div className="manifesto-aside"><p>{t.manifesto1}</p><p>{t.manifesto2}</p><a className="text-link" href="#approach">{t.how} <Arrow /></a></div></div>
-        <div className="manifesto-values">{t.values.map(([title, text]) => <div key={title}><span>{title}</span><p>{text}</p></div>)}</div>
-      </section>
-
-      <section className="approach section-pad" id="approach">
-        <div className="section-heading"><div className="section-kicker"><span>02</span> {t.approachKicker}</div><h2>{t.approachTitle}</h2><p>{t.approachText}</p></div>
-        <div className="journey-list">{t.steps.map(([title, text], i) => <article className="journey-step" key={title}><span className="journey-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p><span className="journey-arrow"><Arrow diagonal /></span></article>)}</div>
-      </section>
-
-      <section className="capabilities section-pad" id="capabilities">
-        <div className="capabilities-intro"><div className="section-kicker"><span>03</span> {t.capabilityKicker}</div><h2>{t.capabilityTitle}</h2><p>{t.capabilityIntro}</p><a className="button button-light" href="#contact">{t.explore} <Arrow diagonal /></a></div>
-        <div className="capability-list">{t.capabilities.map(([title, text], i) => <a className="capability capability-link" href={`/services/${serviceSlugs[i]}`} key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div><Arrow diagonal /></a>)}</div>
-      </section>
-
-      <section className="work section-pad" id="work">
-        <div className="work-heading"><div><div className="section-kicker"><span>04</span> {t.workKicker}</div><h2>{t.workTitle}</h2></div><p>{t.workIntro}</p></div>
-        <div className="work-grid">
-          <article className="work-card work-pharmacy"><div className="work-card-top"><span>{t.projectLabels[0]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[1]}</p><h3>Pharmacy<span>.</span>Garden</h3><p>{t.pharmacy}</p><a href="/projects/pharmacy-garden">{t.exploreProject} <Arrow diagonal /></a></div></article>
-          <article className="work-card work-eugenia"><div className="work-card-top"><span>{t.projectLabels[2]}</span><span className="work-symbol">✳</span></div><div className="work-card-content"><p className="work-label">{t.projectLabels[3]}</p><h3>Eugenia</h3><p>{t.eugenia}</p><a href="/projects/eugenia">{t.exploreProject} <Arrow diagonal /></a></div></article>
-        </div>
-        <p className="work-footnote">{t.workFoot}</p>
-      </section>
-
-      <section className="difference section-pad">
-        <div className="section-kicker"><span>05</span> {t.differenceKicker}</div>
-        <div className="difference-layout"><h2>{t.differenceTitle}</h2><div className="difference-copy"><p className="difference-lead">{t.differenceLead}</p><div className="difference-points">{t.differences.map(([title, text], i) => <div key={title}><span>0{i + 1}</span><p><strong>{title}</strong> {text}</p></div>)}</div></div></div>
-      </section>
-
-      <section className="contact section-pad" id="contact">
-        <div className="contact-orb" aria-hidden="true" /><div className="section-kicker"><span>06</span> {t.contactKicker}</div>
-        <div className="contact-content"><p className="eyebrow">{t.contactEyebrow}</p><h2>{t.contactTitle}</h2><p>{t.contactText}</p><p className="contact-placeholder">{t.contactNote}</p></div>
-        <div className="contact-bottom"><span>YOURMIND AB · SWEDEN</span><span>Sweden</span></div>
-      </section>
-
-      <footer className="site-footer"><a className="brand" href="#top">yourmind<span className="brand-dot">.</span></a><span>{t.footerLine}</span><span>© {new Date().getFullYear()} Yourmind AB</span><a href="#top">{t.back}</a></footer>
-    </main>
-  );
+function Home({lang}:{lang:Language}){
+ const t=copy[lang];
+ return <><section className="fy-hero" id="top"><img className="fy-lattice" src={assets.lattice}/><div className="fy-hero-grid"><div className="fy-hero-copy"><span className="fy-pill">{t.pill}</span><h1>{t.hero}</h1><p className="fy-lead">{t.intro}</p><div className="fy-actions"><a className="fy-button fy-button-primary" href="/contact">{t.cta}</a><a className="fy-button fy-button-secondary" href="#offers">{t.secondary}</a></div></div><div className="fy-hero-photo"><img src={assets.hero} alt="Team collaboration in a modern workspace"/><div className="fy-glass"><strong>{t.quote}</strong><small>{t.quoteBy}</small></div></div></div><div className="fy-stats">{t.proof.map(([n,d,s])=><article key={n}><i/><strong>{n}</strong><p>{d}</p><small>{s}</small></article>)}</div></section>
+ <section className="fy-trust"><p>{t.trusted}</p><div><img src={assets.wallenstam} alt="Wallenstam"/><img src={assets.solidx} alt="Solidx"/><img src={assets.pharmacy} alt="Pharmacy.Garden"/></div></section>
+ <section className="fy-section fy-offers" id="offers"><span className="fy-pill">{t.starter}</span><h2>{t.startTitle}</h2><p className="fy-section-lead">{t.startText}</p><div className="fy-card-grid">{t.quick.map((c,i)=><article className="fy-card" key={c[0]}><span className="fy-icon">{["✳","▤","⌕"][i]}</span><small className="fy-label">{c[0]}</small><h3>{c[1]}</h3><p>{c[2]}</p><hr/><small className="fy-label">YOU GET</small><p className="fy-card-detail">{c[3]}</p><small className="fy-label">TIME</small><p className="fy-card-detail">{c[4]}</p><small className="fy-label">{i===2?"PRICE":"EXAMPLE"}</small><p className="fy-card-detail">{c[5]}</p><a href="/contact" className="fy-text-link">Learn more →</a></article>)}</div></section>
+ <section className="fy-services" id="services"><div className="fy-section"><span className="fy-pill">{t.services}</span><h2>{t.servicesTitle}</h2><p className="fy-section-lead">{t.servicesIntro}</p><div className="fy-service-grid">{t.serviceCards.map((c,i)=><article key={c[0]}><img src={[assets.photo1,assets.photo2,assets.photo3][i]} alt=""/><div><small className="fy-label">{t.services}</small><h3>{c[0]}</h3><p>{c[1]}</p><a className="fy-text-link" href="/offers">Learn more →</a></div></article>)}</div></div></section>
+ <section className="fy-section fy-results" id="results"><span className="fy-pill">{t.work}</span><h2>{t.workTitle}</h2><p className="fy-section-lead">{t.workIntro}</p><div className="fy-case-grid">{t.cases.map((c,i)=><article key={c[0]}><div className="fy-case-visual"><span>0{i+1}</span><b>{c[0]}</b></div><small className="fy-label">{c[2]}</small><h3>{c[0]}</h3><p>{c[1]}</p><a className="fy-text-link" href={"/case-studies/"+["solid-match","eugenia","pharmacy-garden"][i]}>Read the case study →</a></article>)}</div></section>
+ <section className="fy-approach" id="approach"><div className="fy-section"><span className="fy-pill">{t.approach}</span><h2>{t.approachTitle}</h2><div className="fy-steps">{t.steps.map((s,i)=><article key={s[0]}><b>0{i+1}</b><h3>{s[0]}</h3><p>{s[1]}</p></article>)}</div></div></section>
+ <section className="fy-faq" id="faq"><div className="fy-section fy-faq-layout"><div><span className="fy-pill">{t.faq}</span><h2>{t.faq}</h2><p>{t.aboutText}</p><a className="fy-button fy-button-primary" href="/contact">{t.cta}</a></div><div>{t.faqs.map((f,i)=><details key={f[0]}><summary>{f[0]}<span>+</span></summary><p>{f[1]}</p></details>)}</div></div></section>
+ <section className="fy-about" id="about"><div className="fy-section fy-about-grid"><img src={assets.david} alt="David Nayeem"/><div><span className="fy-pill">{t.about}</span><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p><div className="fy-principles">{t.principles.map(p=><article key={p[0]}><h3>{p[0]}</h3><p>{p[1]}</p></article>)}</div></div></div></section>
+ <section className="fy-cta"><img src={assets.cta} alt=""/><div><h2>{t.closing}</h2><p>{t.closingText}</p><a className="fy-button fy-button-primary" href="/contact">{t.contact}</a></div></section>
+ <Footer lang={lang}/></>
+}
+function Footer({lang}:{lang:Language}){const t=copy[lang];return <footer className="fy-footer"><a className="fy-logo" href="/">yourmind</a><p>{t.footer}</p><nav><a href="/offers">{t.nav[0]}</a><a href="/results">{t.nav[1]}</a><a href="/#approach">{t.nav[2]}</a><a href="/#about">{t.nav[3]}</a><a href="/#faq">{t.nav[4]}</a><a href="/contact">{lang==="en"?"Contact":"Kontakt"}</a></nav><small>© {new Date().getFullYear()} Yourmind AB</small></footer>}
+function ContentPage({path,lang}:{path:string;lang:Language}){
+ const t=copy[lang];
+ const title=path==="/offers"?t.startTitle:path==="/results"?t.workTitle:path==="/contact"?(lang==="en"?"Contact":"Kontakt"):path==="/faq"?t.faq:path==="/about"?t.aboutTitle:t.approachTitle;
+ const intro=path==="/offers"?t.startText:path==="/results"?t.workIntro:path==="/contact"?t.closingText:t.aboutText;
+ return <><section className="fy-subhero"><span className="fy-pill">{path.replace("/","").replace("-"," ").toUpperCase()}</span><h1>{title}</h1><p>{intro}</p><a className="fy-button fy-button-primary" href="/#offers">{lang==="en"?"Explore the homepage":"Utforska startsidan"}</a></section>{path==="/contact"?<section className="fy-section fy-contact"><h2>{t.closing}</h2><p>{t.closingText}</p><p>Contact details will be confirmed before launch.</p></section>:<HomeSections path={path} lang={lang}/>}<Footer lang={lang}/></>
+}
+function HomeSections({path,lang}:{path:string;lang:Language}){
+ const t=copy[lang];
+ if(path==="/offers") return <section className="fy-section"><div className="fy-card-grid">{t.quick.map(c=><article className="fy-card" key={c[0]}><small className="fy-label">{c[0]}</small><h3>{c[1]}</h3><p>{c[2]}</p><p>{c[3]}</p><p>{c[4]}</p></article>)}</div></section>;
+ if(path==="/results") return <section className="fy-section"><div className="fy-case-grid">{t.cases.map((c,i)=><article key={c[0]}><h3>{c[0]}</h3><p>{c[1]}</p><a className="fy-text-link" href={"/case-studies/"+["solid-match","eugenia","pharmacy-garden"][i]}>Read the case study →</a></article>)}</div></section>;
+ if(path==="/faq") return <section className="fy-section">{t.faqs.map(f=><details key={f[0]}><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</section>;
+ return <section className="fy-section"><div className="fy-steps">{t.steps.map(s=><article key={s[0]}><h3>{s[0]}</h3><p>{s[1]}</p></article>)}</div></section>;
+}
+export default function App(){
+ const [lang,setLang]=useState<Language>(()=>localStorage.getItem("yourmind-language")==="en"?"en":"sv");
+ useEffect(()=>{localStorage.setItem("yourmind-language",lang);document.documentElement.lang=lang;const desc=document.querySelector('meta[name="description"]');if(desc)desc.setAttribute("content",copy[lang].intro);},[lang]);
+ const path=window.location.pathname.replace(/\/$/,"")||"/";
+ const sm=path.match(/^\/services\/([^/]+)$/);if(sm)return <ServicePage slug={sm[1]} language={lang} setLanguage={setLang}/>;
+ const pm=path.match(/^\/(?:projects|case-studies)\/([^/]+)$/);if(pm)return <><Header lang={lang} setLang={setLang}/><ProjectPage slug={pm[1]} language={lang} setLanguage={setLang}/></>;
+ if(path!=="/")return <><Header lang={lang} setLang={setLang}/><ContentPage path={path} lang={lang}/></>;
+ return <><Header lang={lang} setLang={setLang}/><Home lang={lang}/></>;
 }
