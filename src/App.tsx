@@ -160,6 +160,8 @@ export default function App() {
   const serviceSlugs = ["ai-workflows", "digital-products", "data-decision-support", "venture-building", "responsible-technology", "technology-optimisation"];
   const serviceMatch = window.location.pathname.match(/^\/services\/([^/]+)\/?$/);
   if (serviceMatch) return <ServicePage slug={serviceMatch[1]} language={language} setLanguage={setLanguage} />;
+  const projectMatch = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+  if (projectMatch) return <ProjectPage slug={projectMatch[1]} language={language} setLanguage={setLanguage} />;
 
   return (
     <main lang={language}>
