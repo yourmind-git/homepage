@@ -124,12 +124,38 @@ export default function ProjectPage({ slug, language, setLanguage }: Props) {
   const project = projects[slug as keyof typeof projects];
   const t = project?.[language];
   if (!t) return <main className="service-page"><a className="brand" href="/">yourmind<span className="brand-dot">.</span></a><h1>404</h1><a href="/">Back to homepage →</a></main>;
-  return <main className="service-page project-page" lang={language}>
-    <header className="service-header"><a className="brand" href="/">yourmind<span className="brand-dot">.</span></a><nav><a href="/#work">{t.back}</a><button className="language-toggle" aria-label={t.toggle} onClick={() => setLanguage(language === "sv" ? "en" : "sv")}><span className={language === "sv" ? "language-active" : ""}>SV</span><span>/</span><span className={language === "en" ? "language-active" : ""}>EN</span></button></nav></header>
-    <section className="service-hero section-pad"><p className="eyebrow">{t.category}</p><h1>{t.title}</h1><p className="service-intro">{t.intro}</p><div className="project-meta"><span><small>{language === "sv" ? "KUND / INITIATIV" : "CLIENT / INITIATIVE"}</small>{t.client}</span><span><small>{language === "sv" ? "OMFATTNING" : "SCOPE"}</small>{t.scope}</span><span><small>{language === "sv" ? "STATUS" : "STATUS"}</small>{t.status}</span></div><a className="text-link" href="/#work">← {t.back}</a></section>
-    <section className="service-detail section-pad"><div><p className="section-kicker">{language === "sv" ? "UTMANINGEN" : "THE CHALLENGE"}</p><h2>{t.challengeTitle}</h2></div><div><p>{t.challenge}</p><h3>{language === "sv" ? "Möjligheten" : "The opportunity"}</h3><h2 className="project-subheading">{t.opportunityTitle}</h2><p>{t.opportunity}</p></div></section>
-    <section className="service-detail section-pad"><div><p className="section-kicker">{t.roleTitle}</p><h2>{language === "sv" ? "Från behov till konkret lösning." : "From need to a tangible solution."}</h2></div><div><p>{t.role}</p><h3>{t.solutionTitle}</h3><div className="project-deliverables">{t.items.map(([heading, description]) => <article key={heading}><h4>{heading}</h4><p>{description}</p></article>)}</div></div></section>
-    <section className="service-outcome section-pad"><p className="section-kicker">{t.outcomesTitle}</p><h2>{t.outcomes}</h2><div className="project-status"><h3>{t.statusTitle}</h3><p>{t.statusText}</p></div><p className="project-note">{t.note}</p><a className="button button-dark" href="/#contact">{t.contact} <span className="arrow">↗</span></a>{slug === "pharmacy-garden" ? <a className="button button-dark" href="https://bd.pharmacy.garden/" target="_blank" rel="noopener noreferrer">{language === "sv" ? "Besök Pharmacy.Garden Bangladesh" : "Visit Pharmacy.Garden Bangladesh"} <span className="arrow">↗</span></a> : null}</section>
-    <footer className="site-footer"><a className="brand" href="/">yourmind<span className="brand-dot">.</span></a><span>© {new Date().getFullYear()} Yourmind AB</span><a href="/#top">{language === "sv" ? "Till toppen ↑" : "Back to top ↑"}</a></footer>
+  return <main className="fy-case-detail" lang={language}>
+    <section className="fy-subhero">
+      <span className="fy-pill">CASE STUDY · {t.category}</span>
+      <h1>{t.title}</h1>
+      <p>{t.intro}</p>
+      <button className="fy-text-link" onClick={() => setLanguage(language === "sv" ? "en" : "sv")}>{language === "sv" ? "English" : "Svenska"} ↗</button>
+    </section>
+    <section className="fy-section fy-case-facts">
+      <article><small>{language === "sv" ? "KUND / INITIATIV" : "CLIENT / INITIATIVE"}</small><strong>{t.client}</strong></article>
+      <article><small>{language === "sv" ? "OMFATTNING" : "SCOPE"}</small><strong>{t.scope}</strong></article>
+      <article><small>{language === "sv" ? "STATUS" : "STATUS"}</small><strong>{t.status}</strong></article>
+      <article><small>{language === "sv" ? "NÄSTA STEG" : "NEXT STEP"}</small><strong>{language === "sv" ? "Validering och fortsatt utveckling" : "Validation and further development"}</strong></article>
+    </section>
+    <section className="fy-section">
+      <h2>{t.challengeTitle}</h2>
+      <p className="fy-section-lead">{t.challenge}</p>
+      <div className="fy-case-next"><small>{language === "sv" ? "MÖJLIGHETEN" : "THE OPPORTUNITY"}</small><h3>{t.opportunityTitle}</h3><p>{t.opportunity}</p></div>
+    </section>
+    <section className="fy-section fy-approach">
+      <h2>{t.roleTitle}</h2>
+      <p className="fy-section-lead">{t.role}</p>
+      <h2>{t.solutionTitle}</h2>
+      <div className="fy-steps">{t.items.map(([heading, description], i) => <article key={heading}><b>0{i+1}</b><h3>{heading}</h3><p>{description}</p></article>)}</div>
+    </section>
+    <section className="fy-section fy-results">
+      <span className="fy-pill">{t.outcomesTitle}</span>
+      <h2>{t.outcomes}</h2>
+      <div className="fy-case-next"><small>{t.statusTitle}</small><p>{t.statusText}</p><p>{t.note}</p>
+      {slug === "pharmacy-garden" ? <a className="fy-text-link" href="https://bd.pharmacy.garden/" target="_blank" rel="noopener noreferrer">{language === "sv" ? "Besök Pharmacy.Garden Bangladesh" : "Visit Pharmacy.Garden Bangladesh"} ↗</a> : null}
+      </div>
+      <a className="fy-button fy-button-primary" href="/contact">{t.contact} ↗</a>
+      <a className="fy-text-link" href="/#results">← {t.back}</a>
+    </section>
   </main>;
 }
